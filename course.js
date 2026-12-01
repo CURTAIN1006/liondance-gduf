@@ -165,18 +165,18 @@
     },
     wake: {
       n: "07",
-      zh: "静看探闻睡醒",
-      en: "Still · look · test · smell · sleep · wake",
+      zh: "静看探采闻睡醒",
+      en: "Still · look · test · gather · smell · sleep · wake",
       subZh: "把神态串成一个有开头和结尾的小故事。",
       subEn: "Turn expressions into a short story with a beginning and end.",
       stepsZh: [
         "静：在预备姿势中停住。",
-        "看、探、闻：用虚步和细小头部动作逐渐靠近。",
+        "看、探、采、闻：用虚步与细小头部动作靠近，轻点表现“采”的意图，不做真实采青或跳跃。",
         "睡、醒：先收回低处，再用一次抬头和眨眼完成醒来。",
       ],
       stepsEn: [
         "Still: pause in ready position.",
-        "Look, test, smell: approach gradually with empty stance and small head movement.",
+        "Look, test, gather, smell: approach with empty stance and small head movement; suggest gathering with a small nod, without greens picking or jumping.",
         "Sleep, wake: settle low, then lift once and blink to awaken.",
       ],
       lookZh: "这里的“采”是神态里的取意，不是进阶的“采青”技法。",

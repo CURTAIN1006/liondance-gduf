@@ -1,0 +1,17 @@
+Lion Dance 2025
+Author: FeaturingDallas
+Source: https://commons.wikimedia.org/wiki/File:Lion_Dance_2025.webm
+Original media: https://upload.wikimedia.org/wikipedia/commons/4/45/Lion_Dance_2025.webm
+License: Creative Commons Attribution 4.0 International
+License URL: https://creativecommons.org/licenses/by/4.0/
+Adaptation: 14-second excerpt beginning at 00:02; audio removed, resized,
+frame rate reduced and encoded as H.264 MP4. A still was extracted for the poster.
+CSS crops, masks and grades the footage in the website hero.
+This is footage of a Lunar New Year celebration in Richardson, Texas (2025),
+not documentation of the GDUF project or an endorsement by the creator.
+
+Culture reference:
+China Intangible Cultural Heritage website, Lion Dance (Guangdong Xingshi)
+https://www.ihchina.cn/project_details/12871
+Culture copy is a brief educational paraphrase. Movement practice prompts
+are beginner classroom adaptations, subject to on-site instructor guidance.
