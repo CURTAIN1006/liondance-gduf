@@ -50,14 +50,17 @@
 
   function openServiceDialog(key){
     const content = {
-      booking:{zh:'课程预约与活动通知将按学校、社区和班次开放。预约前请准备人数、年龄段、期望时段与场地情况；项目团队确认后发布活动提醒。',en:'Course booking and activity notices open by school, community and cohort. Prepare your group size, age range, preferred time and venue notes before the project team confirms the schedule.'},
-      feedback:{zh:'线下课程结束后，参与者和家长可在这里获得延伸学习资料，并提交学习感受、需求与建议。项目团队将定期汇总反馈，优化课程内容并形成服务记录。',en:'After an in-person class, learners and parents can return here for extension materials and share outcomes, needs and suggestions. The project team reviews feedback to improve the curriculum and maintain service records.'},
-      volunteer:{zh:'欢迎对社区教育、传统文化传播、影像记录或活动支持有兴趣的志愿者与合作单位。合作方向包括课程协作、场地支持、社区联动与资源共建。',en:'Volunteers and partners interested in community education, traditional culture, documentation or event support are welcome. Collaboration can include teaching, venues, community outreach and shared learning resources.'}
+      booking:{zh:'课程预约现已开放。提交人数、年龄段、期望时段与场地情况后，项目团队会以电话确认并发送活动通知。',en:'Course booking is now open. Share group size, age range, preferred time and venue notes; the project team will confirm by phone and send activity updates.',url:'https://v.wjx.cn/vm/exZAW0d.aspx',actionZh:'打开课程预约表',actionEn:'Open booking form'},
+      feedback:{zh:'线下课程结束后，参与者和家长可获取延伸学习资料，并通过公开联系方式提交学习感受、需求与建议；项目团队据此优化课程并形成服务记录。',en:'After an in-person class, learners and parents can access extension materials and share outcomes, needs and suggestions through the public project contact. The team uses these insights to improve the course and retain service records.',actionZh:'电话提交反馈',actionEn:'Call to share feedback'},
+      volunteer:{zh:'欢迎对社区教育、传统文化传播、影像记录或活动支持有兴趣的志愿者与合作单位。可通过项目公开联系方式进行登记与合作沟通。',en:'Volunteers and partners interested in community education, traditional culture, documentation or event support are welcome. Use the public project contact to register interest or discuss collaboration.',actionZh:'电话联系项目组',actionEn:'Call the project team'}
     }[key];
     if(!content) return;
     const old=$('.service-modal'); if(old) old.remove();
     const modal=document.createElement('div'); modal.className='service-modal';
-    modal.innerHTML=`<article class="service-dialog" role="dialog" aria-modal="true"><button class="modal-close" type="button" aria-label="Close">×</button><span class="course-number">SERVICE DESK</span><h2>${both(key==='booking'?'课程预约与活动通知':key==='feedback'?'活动反馈与延伸学习':'志愿者招募与合作联系',key==='booking'?'Course booking & notices':key==='feedback'?'Feedback & follow-up learning':'Volunteer & partnership')}</h2><p>${both(content.zh,content.en)}</p><div class="service-dialog-note">${both('正式的预约、反馈和联系表单将在项目团队确认收集渠道后接入。','A live booking, feedback or contact form can be connected once the project team confirms its collection channel.')}</div></article>`;
+    const action = content.url
+      ? `<a class="service-action" href="${content.url}" target="_blank" rel="noopener noreferrer">${both(content.actionZh,content.actionEn)} <span aria-hidden="true">↗</span></a>`
+      : `<a class="service-action" href="tel:13713914901">${both(content.actionZh,content.actionEn)} <span aria-hidden="true">↗</span></a>`;
+    modal.innerHTML=`<article class="service-dialog" role="dialog" aria-modal="true"><button class="modal-close" type="button" aria-label="Close">×</button><span class="course-number">SERVICE DESK</span><h2>${both(key==='booking'?'课程预约与活动通知':key==='feedback'?'活动反馈与延伸学习':'志愿者招募与合作联系',key==='booking'?'Course booking & notices':key==='feedback'?'Feedback & follow-up learning':'Volunteer & partnership')}</h2><p>${both(content.zh,content.en)}</p>${action}<div class="service-dialog-note">${both('公开项目联系：13713914901。请由成年参与者、家长/监护人、教师或组织者沟通；请勿在公开渠道提交未成年人的姓名、证件号或住址。','Public project contact: 13713914901. Please contact us as an adult participant, parent/guardian, teacher or organizer; do not share a minor’s name, ID or home address in public channels.')}</div></article>`;
     document.body.append(modal); requestAnimationFrame(()=>modal.classList.add('open'));
     const close=()=>{modal.classList.remove('open');setTimeout(()=>modal.remove(),180)};
     $('.modal-close',modal).addEventListener('click',close); modal.addEventListener('click',e=>{if(e.target===modal)close()});
