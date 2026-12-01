@@ -12,6 +12,11 @@ document.addEventListener('DOMContentLoaded', () => {
   $('.entry-note.zh').textContent = '选择入口，开启第一课';
   $('.entry-note.en').textContent = 'Choose your classroom';
 
+  // Scenery sits behind the reading surface; the homepage film has no image overlay.
+  document.querySelectorAll('main > .section, .service-hub').forEach(section => {
+    section.insertAdjacentHTML('afterbegin', '<div class="scene-decoration" aria-hidden="true"></div>');
+  });
+
   const culture = $('#culture .wrap');
   culture.insertAdjacentHTML('afterbegin', `<figure class="culture-art"><div class="culture-art-window"><img src="assets/lion-dance-hero.png" alt="${document.body.dataset.lang === 'en' ? 'A red Southern lion in a dramatic visual study' : '红色醒狮的视觉创作'}" loading="lazy"><span class="art-seal" aria-hidden="true">醒<br>狮</span></div><figcaption><span>01 / THE SPIRIT OF LINGNAN</span><span>${bi('一眼，一息，一只狮。', 'A gaze. A breath. A lion.')}</span></figcaption></figure>`);
   $('.culture-heading .eyebrow').innerHTML = bi('文化入门 / LIVING HERITAGE', 'LIVING HERITAGE / CULTURAL NOTES');
