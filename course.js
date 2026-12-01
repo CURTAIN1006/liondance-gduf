@@ -195,6 +195,7 @@
     if (old) old.remove();
     const modal = document.createElement("div");
     modal.className = "move-modal";
+    modal.dataset.move = key;
     modal.innerHTML = `<article class="move-dialog" role="dialog" aria-modal="true" aria-label="${move.zh} ${move.en}"><button class="modal-close" type="button" aria-label="Close">×</button><div class="modal-top"><span class="modal-index">MOVE / ${move.n}</span><div><h2 class="modal-title">${both(move.zh, move.en)}</h2><p class="modal-sub">${both(move.subZh, move.subEn)}</p></div></div><div class="modal-grid"><section><h4>${both("动作分解", "BREAK IT DOWN")}</h4><ol class="zh">${move.stepsZh.map((s) => `<li>${s}</li>`).join("")}</ol><ol class="en">${move.stepsEn.map((s) => `<li>${s}</li>`).join("")}</ol></section><section><h4>${both("观察点", "WHAT TO WATCH")}</h4><p class="zh">${move.lookZh}</p><p class="en">${move.lookEn}</p></section></div><div class="modal-cue"><b>${both("课堂练习", "CLASS DRILL")}</b><span class="zh">${move.cueZh}</span><span class="en">${move.cueEn}</span></div></article>`;
     document.body.append(modal);
     requestAnimationFrame(() => modal.classList.add("open"));

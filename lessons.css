@@ -1,0 +1,67 @@
+/* A material language drawn from lion heads, fur, drum skins and stage light. */
+.learning-mode main > .section,.learning-mode .service-hub { position:relative; isolation:isolate; overflow:hidden; }
+.learning-mode main > .section > .wrap,.learning-mode .service-hub > .wrap { position:relative; z-index:1; }
+.learning-mode main > .section::before,.learning-mode .service-hub::before { content:'';position:absolute;z-index:-1;pointer-events:none;width:clamp(300px,43vw,740px);aspect-ratio:600/640;background:url('assets/lion-outline.svg') center/contain no-repeat;right:-7%;top:2rem;opacity:.15;transform:rotate(-13deg); }
+.learning-mode .culture-section {background:radial-gradient(ellipse at 85% 12%,#cf97652b,transparent 52%),linear-gradient(120deg,#f3eee5,#eee4d5);}
+.learning-mode .culture-section::before {width:580px;top:5rem;right:-17%;opacity:.12;transform:rotate(12deg);}
+.learning-mode #curriculum {background:radial-gradient(ellipse at 90% 10%,#ffb65c55,transparent 45%),linear-gradient(125deg,#bf3924,#e15935 65%,#ba351f);}
+.learning-mode #curriculum::before {filter:brightness(.35);opacity:.25;right:-2%;top:1rem;}
+.learning-mode #lesson {background:linear-gradient(90deg,#100f0df5,#100f0dbb),url('assets/lion-dance-poster.jpg') 100% 45%/50% auto no-repeat,#14100d;}
+.learning-mode #lesson::before {right:auto;left:-15%;top:5rem;opacity:.13;}
+.learning-mode .showcase {background:radial-gradient(ellipse at 5% 90%,#ffbf6d4d,transparent 55%),linear-gradient(115deg,#d14e2b,#b33723);}
+.learning-mode .showcase::before {right:-8%;top:3rem;width:620px;opacity:.22;filter:brightness(.4);}
+.learning-mode #watch {background:radial-gradient(circle at 90% 0,#953a2338,transparent 45%),repeating-linear-gradient(115deg,transparent 0 57px,#c7895020 58px,transparent 59px 105px),#12100e;}
+.learning-mode #watch::before {top:4rem;right:-10%;opacity:.23;}
+.learning-mode .advanced {background:radial-gradient(ellipse at 10% 60%,#5e291c55,transparent 65%),#17110e;}
+.learning-mode .advanced::before {right:-5%;top:0;opacity:.12;width:420px;}
+.learning-mode .practice-section {background:radial-gradient(ellipse at 90% 25%,#b8793b24,transparent 55%),repeating-radial-gradient(ellipse at 110% 80%,transparent 0 42px,#ac754516 43px 44px,transparent 45px 74px),#eae1d3;}
+.learning-mode .practice-section::before {right:auto;left:-15%;top:6rem;opacity:.1;}
+.learning-mode .service-hub {background:radial-gradient(ellipse at 105% 30%,#943b255c,transparent 60%),#15110e;}
+.learning-mode .service-hub::before {width:700px;right:-22%;opacity:.18;}
+.learning-mode #lesson::after,.learning-mode .advanced::after {content:'';position:absolute;z-index:-1;pointer-events:none;width:470px;aspect-ratio:1;border:1px solid #d3995952;border-radius:50%;box-shadow:0 0 0 16px #d399590a,0 0 0 17px #d399592e,0 0 0 39px #d3995906,0 0 0 40px #d399591f;right:-180px;bottom:-260px;}
+.lesson-library {display:grid;grid-template-columns:210px minmax(0,1fr);gap:2rem;align-items:start;margin-top:3rem;}
+.lesson-library-menu {display:flex;flex-direction:column;gap:.45rem;position:sticky;top:100px;padding:.6rem;border:1px solid #e0b48a35;background:#1c1712cc;backdrop-filter:blur(12px);}
+.lesson-library-menu button {padding:.9rem 1rem;background:transparent;color:#e1cdb7;border:1px solid transparent;text-align:left;font-size:14px;line-height:1.5;transition:background .2s,color .2s;}
+.lesson-library-menu button:hover {background:#ac482329;}
+.lesson-library-menu button[aria-pressed='true'] {background:#c84c2d;color:#fff6e9;border-color:#ef976650;}
+.move-media {margin-top:2.5rem;padding-top:1.8rem;border-top:1px solid #a1744c55;}
+.lesson-library-view > .move-media {margin-top:0;padding-top:0;border:0;}
+.move-media-heading h3 {margin:.6rem 0 1rem;font-size:clamp(1.3rem,2.3vw,2rem);font-weight:500;letter-spacing:-.04em;line-height:1.4;}
+.move-watch-cue {font-size:15px;line-height:1.8;margin:0 0 1.4rem;max-width:800px;color:inherit;}
+.move-media-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.1rem;}
+.lesson-video {background:#fffaf4;color:#271e18;border:1px solid #c4a08255;box-shadow:0 13px 35px #00000012;min-width:0;}
+.lesson-video-screen {aspect-ratio:16/9;position:relative;background:#201710;}
+.lesson-load {width:100%;height:100%;position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.7rem;isolation:isolate;overflow:hidden;border:0;color:#fff0dd;background:radial-gradient(ellipse at 76% 34%,#7e35299c,transparent 70%),linear-gradient(125deg,#18120f,#362217);font-size:14px;}
+.lesson-load::before {content:'';position:absolute;z-index:-1;width:75%;height:170%;right:-18%;top:-30%;background:url('assets/lion-outline.svg') center/contain no-repeat;opacity:.36;transform:rotate(-12deg);transition:transform .5s,opacity .5s;}
+.lesson-load:hover::before {transform:rotate(-5deg) scale(1.05);opacity:.6;}
+.lesson-play {display:grid;place-items:center;width:48px;height:48px;border:1px solid #deb6908c;border-radius:50%;font-size:14px;background:#ad4e2d33;box-shadow:0 0 35px #d45c2629;}
+.lesson-load small {font-size:12px;opacity:.65;}
+.lesson-video-screen iframe {width:100%;height:100%;border:0;position:absolute;inset:0;}
+.lesson-video-meta {padding:1.25rem;}
+.lesson-video-meta .lesson-source {display:block;color:#964020;font-size:12px;line-height:1.5;}
+.lesson-video-meta h4 {font-size:16px;line-height:1.6;margin:.65rem 0;font-weight:600;letter-spacing:0;}
+.lesson-video-meta p {font-size:12px;line-height:1.6;margin:.6rem 0 1rem;color:#736154;}
+.lesson-video-meta a {font-size:14px;color:#8b341d;text-underline-offset:5px;line-height:1.6;}
+.media-platform-note {font-size:12px;line-height:1.8;opacity:.7;margin-top:1.2rem;}
+.move-dialog .move-media {margin-top:1.8rem;}
+.move-dialog > .modal-close {position:sticky;inset:auto;top:0;float:right;z-index:3;margin:0 0 .5rem .5rem;background:#f8f0e2;box-shadow:0 3px 12px #0002;}
+.showcase-breakdowns .move-media {padding-top:1rem;margin-top:1rem;}
+.showcase-breakdowns .move-media-list {grid-template-columns:1fr;}
+.showcase-breakdowns .move-media-heading h3 {font-size:1.2rem;}
+.showcase-breakdowns .lesson-video-meta p {font-size:12px;}
+.lesson-library-menu button:focus-visible,.lesson-load:focus-visible {outline:3px solid #ffae7e;outline-offset:3px;}
+@media(min-width:1100px) { .move-modal .move-dialog {width:min(1000px,95vw);} }
+@media(max-width:700px) {
+ .lesson-library {grid-template-columns:1fr;gap:1.5rem;}
+ .lesson-library-menu {position:static;display:grid;grid-template-columns:1fr 1fr;gap:.3rem;}
+ .lesson-library-menu button {font-size:13px;padding:.7rem;}
+ .learning-mode #lesson {background-size:auto,85% auto;}
+ .learning-mode main > .section::before {width:400px;right:-55%;opacity:.12;}
+ .learning-mode .culture-section::before {right:-65%;}
+ .learning-mode #lesson::before {left:-65%;}
+ .learning-mode #curriculum::before {right:-45%;opacity:.22;}
+ .learning-mode .practice-section::before {left:-65%;}
+ .move-media-list {grid-template-columns:1fr;}
+ .move-media-heading h3 {font-size:1.3rem;}
+}
+@media print { .move-media,.lesson-library {display:none!important;} }
