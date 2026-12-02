@@ -5,12 +5,27 @@
   gap: 0.72rem;
   min-width: 0;
 }
-.brand-campus img {
+.brand-campus .campus-emblem {
+  display: block;
+  position: relative;
+  flex: 0 0 auto;
   width: 37px;
   height: 37px;
   border-radius: 50%;
-  object-fit: cover;
+  overflow: hidden;
   background: #f3eee5;
+}
+/* Frame the actual 218px circular mark inside the original 300 × 270 image. */
+.brand-campus .campus-emblem img {
+  position: absolute;
+  width: 137.6147%;
+  height: 123.8532%;
+  max-width: none;
+  left: -6.8807%;
+  top: -7.3394%;
+  object-fit: fill;
+  border-radius: 0;
+  background: none;
 }
 .brand-campus .campus-name {
   display: grid;
@@ -281,7 +296,7 @@
   .brand-campus .campus-name {
     font-size: 10px;
   }
-  .brand-campus img {
+  .brand-campus .campus-emblem {
     width: 33px;
     height: 33px;
   }

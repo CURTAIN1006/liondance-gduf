@@ -13,7 +13,7 @@ body.home-mode .hero { height:auto; min-height:100svh; }
 .hero .grid { opacity:.16; background-size:calc(100% / 8) 100%,100% calc(100% / 5); }
 .hero .grain { opacity:.04; }
 .hero header { padding:0 clamp(1.5rem,4vw,4.5rem); height:96px; border-bottom:1px solid rgba(255,246,233,.18); }
-.brand-campus img { width:44px; height:44px; }
+.brand-campus .campus-emblem { width:44px; height:44px; }
 .brand-campus .campus-name { font-size:16px; gap:5px; }
 .brand-campus .campus-name small { font-size:9px; }
 .brand-campus .project { font-size:11px; padding-left:1.3rem; margin-left:.4rem; }

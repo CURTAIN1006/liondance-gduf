@@ -219,7 +219,7 @@
     document.title = "广东金融学院 · 岭南醒狮传习";
     const brand = $("header .brand");
     if (brand)
-      brand.innerHTML = `<div class="brand-campus"><img src="assets/gduf-mark.png" alt="广东金融学院校徽"><span class="campus-name">广东金融学院<small>GUANGDONG UNIVERSITY OF FINANCE</small></span><span class="project">岭南醒狮传习<br>LION DANCE PRACTICE</span></div>`;
+      brand.innerHTML = `<div class="brand-campus"><span class="campus-emblem"><img src="assets/gduf-mark.png" alt="广东金融学院校徽"></span><span class="campus-name">广东金融学院<small>GUANGDONG UNIVERSITY OF FINANCE</small></span><span class="project">岭南醒狮传习<br>LION DANCE PRACTICE</span></div>`;
     const heroKicker = $(".hero .kicker");
     if (heroKicker)
       heroKicker.innerHTML = both(

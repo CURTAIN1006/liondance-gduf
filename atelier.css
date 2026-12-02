@@ -283,7 +283,7 @@ footer { background:#171513;color:#a79680;border-top:1px solid #e5d3b62e;gap:1re
  body.home-mode .hero {height:100svh;min-height:720px;}
  .hero header,.hero-core,.hero-footer {width:min(var(--content-width),calc(100% - var(--page-gutter) * 2));margin-inline:auto;}
  .hero header {height:96px;flex-shrink:0;}
- .hero .brand-campus img {width:48px;height:48px;}
+ .hero .brand-campus .campus-emblem {width:48px;height:48px;}
  .hero .brand-campus .campus-name {font-size:18px;gap:6px;}
  .hero .brand-campus .campus-name small {font-size:10px;}
  .hero .brand-campus .project {font-size:12px;line-height:1.7;padding-left:24px;margin-left:12px;}
@@ -480,7 +480,7 @@ footer { background:#171513;color:#a79680;border-top:1px solid #e5d3b62e;gap:1re
 @media(max-width:700px) {
  body.home-mode .hero {min-height:100svh;}
  .hero header {height:78px;margin:0 6vw;}
- .hero .brand-campus img {width:37px;height:37px;}
+ .hero .brand-campus .campus-emblem {width:37px;height:37px;}
  .hero .brand-campus .campus-name {font-size:13px;}
  .hero .nav a {display:none;}
  .hero-registration {left:6vw;right:6vw;top:98px;font-size:8px;}
