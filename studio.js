@@ -1,7 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   const $ = (s, r = document) => r.querySelector(s);
   const bi = (zh, en) => `<span class="zh">${zh}</span><span class="en">${en}</span>`;
-  const mediaQuery = matchMedia('(prefers-reduced-motion: reduce)');
   const savedLang = new URLSearchParams(location.search).get('lang');
   if (savedLang === 'en' || savedLang === 'zh') setLang(savedLang);
   const title = $('.hero-title');
@@ -16,11 +15,20 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.entry .round').forEach(e => e.textContent = '+');
   $('.hero-footer').innerHTML = `<span>${bi('地面入门 · 双语学习 · 45–60 分钟', 'Ground-based foundations · Bilingual · 45–60 min')}</span><button id="filmToggle" type="button" aria-pressed="false">${bi('播放背景影像', 'Play background film')}</button><details class="film-credit"><summary>${bi('影像来源', 'Film credit')}</summary><p>FeaturingDallas, <a href="https://commons.wikimedia.org/wiki/File:Lion_Dance_2025.webm" target="_blank" rel="noopener noreferrer">Lion Dance 2025</a>. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. ${bi('节选、静音、压缩与裁切；为海外节庆舞狮影像，非本项目活动记录。', 'Excerpted, muted, compressed and cropped. Overseas festival footage; not a record of this project.')}</p></details>`;
   const film = $('#heroFilm'), filmToggle = $('#filmToggle');
-  let userPaused = mediaQuery.matches || Boolean(navigator.connection?.saveData);
+  // Start muted without a gesture; only an explicit pause stops playback on home.
+  film.muted = true;
+  film.defaultMuted = true;
+  film.volume = 0;
+  film.playsInline = true;
+  let userPaused = false;
   const syncFilm = () => {
-    if (document.body.classList.contains('home-mode') && !document.hidden && !userPaused) {
-      if (!film.getAttribute('src')) film.src = 'assets/lion-dance-loop-small.mp4';
-      film.play().catch(() => { filmToggle.innerHTML = bi('播放背景影像', 'Play background film'); });
+    const shouldPlay = document.body.classList.contains('home-mode') && !document.hidden && !userPaused;
+    film.autoplay = shouldPlay;
+    if (shouldPlay) {
+      film.play().then(() => {
+        film.classList.add('is-playing');
+        updateFilmControl();
+      }).catch(updateFilmControl);
     } else film.pause();
   };
   const updateFilmControl = () => {
@@ -28,11 +36,12 @@ document.addEventListener('DOMContentLoaded', () => {
     filmToggle.setAttribute('aria-pressed', String(!film.paused));
   };
   film.addEventListener('playing', () => { film.classList.add('is-playing'); updateFilmControl(); });
+  film.addEventListener('canplay', syncFilm);
   film.addEventListener('pause', updateFilmControl);
   film.addEventListener('error', () => { film.classList.remove('is-playing'); filmToggle.hidden = true; });
   filmToggle.addEventListener('click', () => { userPaused = !film.paused; syncFilm(); });
-  mediaQuery.addEventListener('change', () => { userPaused = mediaQuery.matches; syncFilm(); });
   document.addEventListener('visibilitychange', syncFilm);
+  window.addEventListener('pageshow', syncFilm);
   window.addEventListener('hashchange', () => { syncFilm(); if (location.hash === '#learn') window.scrollTo({top:0,behavior:'instant'}); });
   document.querySelectorAll('[data-path]').forEach(button => button.addEventListener('click', () => {
     const url = new URL(location.href); url.searchParams.set('lang', button.dataset.path); url.hash = 'learn'; history.replaceState(null, '', url); syncFilm();
