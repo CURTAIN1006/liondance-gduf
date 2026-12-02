@@ -22,6 +22,9 @@ document.addEventListener('DOMContentLoaded', () => {
   $('.culture-heading .eyebrow').innerHTML = bi('文化入门 / LIVING HERITAGE', 'LIVING HERITAGE / CULTURAL NOTES');
   $('.culture-heading h2').innerHTML = bi('一只狮子，<br>不止一种语言。', 'One lion.<br>Many ways to connect.');
   $('.culture-pieces').insertAdjacentHTML('beforebegin', `<div class="culture-divider"><span>${bi('读懂醒狮的三个关键词', 'THREE WAYS TO READ THE LION')}</span><span>FORM / SPIRIT / TOGETHER</span></div>`);
+  $('.culture-heading').insertAdjacentHTML('beforeend', `<dl class="learning-facts"><div><dt>${bi('课堂时长','CLASS LENGTH')}</dt><dd>45–60 <small>${bi('分钟','min')}</small></dd></div><div><dt>${bi('学习语言','LANGUAGES')}</dt><dd>${bi('中文 / English','中文 / English')}</dd></div><div><dt>${bi('起点','STARTING POINT')}</dt><dd>${bi('地面入门','Grounded basics')}</dd></div></dl>`);
+  $('.showcase').id = 'showcase';
+  $('.course-grid').insertAdjacentHTML('beforebegin', `<nav class="course-route" aria-label="${document.body.dataset.lang === 'en' ? 'Course learning stages' : '课程学习阶段'}"><a href="#curriculum"><span>01 / FOUNDATION</span><strong>${bi('站稳脚下','Find your stance')}</strong><small>${bi('四平马 · 弓步 · 虚步','Horse · Bow · Empty stance')}</small><i aria-hidden="true">↗</i></a><a href="#lesson"><span>02 / EXPRESSION</span><strong>${bi('赋予神态','Give it expression')}</strong><small>${bi('基本握法 · 眼口头配合','Grip · Eyes · Mouth · Head')}</small><i aria-hidden="true">↗</i></a><a href="#showcase"><span>03 / SHARE-OUT</span><strong>${bi('一起完成展示','Share a short sequence')}</strong><small>${bi('三拜狮 · 高狮 · 低狮','Three bows · High · Low')}</small><i aria-hidden="true">↗</i></a></nav>`);
 
   // These diagrams explain weight and direction; they are not anatomical instructions.
   const stances = {
@@ -70,6 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const en = document.body.dataset.lang === 'en';
     $('.learning-links').setAttribute('aria-label', en ? 'Learning sections' : '学习导航');
     $('.lesson-library-menu').setAttribute('aria-label', en ? 'Choose a movement' : '选择教学动作');
+    $('.course-route').setAttribute('aria-label', en ? 'Course learning stages' : '课程学习阶段');
     $('.culture-art img').alt = en ? 'A red Southern lion in a dramatic visual study' : '红色醒狮的视觉创作';
     document.querySelectorAll('.teach-card,.move-tile').forEach(card => card.setAttribute('aria-description', en ? 'Open movement breakdown and matched video guide' : '打开动作分解与对应教学视频'));
   };
