@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (savedLang === 'en' || savedLang === 'zh') setLang(savedLang);
   const title = $('.hero-title');
   title.innerHTML = bi('狮醒岭南<span class="hero-title-note">让传统，在你手中醒来。</span>', 'Awaken<br>the lion.<span class="hero-title-note">A living tradition. A shared beginning.</span>');
-  $('.hero').insertAdjacentHTML('beforeend', '<div class="hero-wordmark" aria-hidden="true">Lion dance.</div>');
+  $('.hero').insertAdjacentHTML('beforeend', '<div class="hero-wordmark" aria-hidden="true">狮启岭南</div>');
   $('.hero-copy.zh').textContent = '从一次眨眼、一声鼓点，到两个人的默契。与社区青少年和来华留学生一起，走近岭南醒狮的文化与身体语言。';
   $('.hero-copy.en').textContent = 'A blink, a drumbeat, a shared step. Discover the culture and movement of Lingnan lion dance with community youth and international learners.';
   $('.entry-note.zh').textContent = '从这里，加入我们的课堂';

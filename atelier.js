@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const $ = (selector, root = document) => root.querySelector(selector);
   const bi = (zh, en) => `<span class="zh">${zh}</span><span class="en">${en}</span>`;
 
-  $('.hero-wordmark').innerHTML = '<span>Lion</span> <span>dance.</span>';
+  $('.hero-wordmark').innerHTML = '<span>狮启</span><span>岭南</span>';
   $('.hero-title').innerHTML = bi('让传统，<br>在你手中醒来。', 'A living tradition.<br>A shared beginning.');
   $('.hero .kicker').innerHTML = bi('岭南醒狮传习 · 从这里开始', 'LINGNAN LION DANCE · START HERE');
   $('.hero-core > div:first-child').classList.add('hero-story');
